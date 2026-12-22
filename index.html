@@ -29,7 +29,7 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:21px 0 15px}
 @media(min-width:600px){.app{padding-top:28px}.panel{padding:23px}.grid{grid-template-columns:repeat(9,1fr)}}
 .voice-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:15px 0 5px;padding:13px;background:#fffefa;border:1px solid var(--line);border-radius:15px}.voice-setting label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;margin-bottom:7px}.voice-setting select{width:100%;border:1px solid var(--line);border-radius:9px;background:white;padding:9px;font:inherit;font-size:12px;color:var(--ink)}.voice-setting input{width:100%;accent-color:var(--green)}.voice-test{padding:9px 12px}.voice-settings .tiny{grid-column:1/-1;margin:0}.ipa{font-size:13px;color:var(--green);font-weight:750;margin-top:3px}.word-example{font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}</style></head>
 <body><div class="app">
-<header><div class="brand">norsk<span>ly</span><small>LEARN NORWEGIAN THROUGH ENGLISH</small></div><div class="level">BOKMÅL · BEGINNER</div></header>
+<header><div class="brand">norsk<span>ly</span><small>LEARN NORWEGIAN THROUGH ENGLISH</small></div><div class="level">BOKMÅL · A0–A2</div></header>
 <h1>Build your Norwegian,<br>one sound at a time.</h1><p class="lead">Short daily practice for the alphabet, pronunciation, vocabulary and spelling.</p>
 <div class="progress-wrap"><div class="progress-label"><span>YOUR PRACTICE TODAY</span><span id="progressText">0 correct answers</span></div><div class="bar"><i id="progressBar"></i></div><p class="tiny" id="dailySummary"></p></div>
 <div class="voice-settings">
@@ -41,7 +41,7 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:21px 0 15px}
 <nav><button class="nav active" data-tab="alphabet">Alphabet</button><button class="nav" data-tab="sounds">Sound course</button><button class="nav" data-tab="words">Words</button><button class="nav" data-tab="quiz">Practice</button></nav>
 <section id="alphabet" class="panel"><div class="eyebrow">01 · ALPHABET</div><div class="heading">The Norwegian alphabet</div><p class="hint">Norwegian uses the 26 familiar Latin letters plus three extra letters: Æ, Ø and Å. Tap a letter to hear its Norwegian name.</p><div class="grid" id="letters"></div><div class="detail"><div class="big" id="letterBig">A</div><div class="word" id="letterName">a</div><div class="meaning" id="letterInfo">Letter name in Norwegian</div><div class="row"><button class="primary" id="playLetter">▶ Hear letter</button><button class="soft" id="exampleLetter">Example word</button></div><div id="alphabetWordDetail" class="note hide" style="text-align:left"></div></div><p class="tiny">Audio uses your device's built-in speech engine. Voice availability and quality vary. Regional pronunciation differs across Norway.</p></section>
 <section id="sounds" class="panel hide"><div class="eyebrow">02 · STEP-BY-STEP PRONUNCIATION</div><div class="heading">Your sound course</div><p class="hint">Work through these short lessons in order. Listen to each example, notice the mouth position or spelling pattern, then mark the lesson complete. Your lesson progress is saved on this device.</p><div class="note">Pronunciation examples use beginner-friendly descriptions of common Eastern Norwegian/Bokmål speech. Norwegian has regional variation, and some sound distinctions differ between speakers.</div><div id="lessonList"></div><div class="lesson"><h3>Daily sound challenge</h3><p id="soundChallengeText">Listen and practise today’s vocabulary.</p><div id="soundChallengeWords" class="row"></div></div><p class="tiny" id="lessonProgress"></p></section>
-<section id="words" class="panel hide"><div class="eyebrow">03 · EVERYDAY VOCABULARY</div><div class="heading">Daily vocabulary</div><p class="hint">New words every day, with pronunciation, examples and review. Your daily selection is saved on this device.</p><div class="row" style="justify-content:flex-start;align-items:center;margin:0 0 12px"><label for="dailyCount" style="font-size:13px;font-weight:750">New words per day</label><select id="dailyCount" class="soft" style="padding:9px 12px"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option></select></div><p class="tiny" id="vocabSummary"></p><div class="list" id="wordList"></div><div class="lesson"><h3>Words due for review</h3><div class="list" id="reviewList"></div></div></section>
+<section id="words" class="panel hide"><div class="eyebrow">03 · EVERYDAY VOCABULARY</div><div class="heading">Daily vocabulary</div><p class="hint">A0–A2 vocabulary with pronunciation, examples and review. Your daily selection is saved on this device.</p><div class="row" style="justify-content:flex-start;align-items:center;margin:0 0 12px"><label for="dailyCount" style="font-size:13px;font-weight:750">New words per day</label><select id="dailyCount" class="soft" style="padding:9px 12px"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option></select></div><p class="tiny" id="vocabSummary"></p><div class="list" id="wordList"></div><div class="lesson"><h3>Words due for review</h3><div class="list" id="reviewList"></div></div></section>
 <section id="quiz" class="panel hide"><div class="eyebrow">04 · ACTIVE RECALL</div><div class="heading">Daily practice</div><p class="hint">Practise every new word for today and all older words due for review. Questions mix meaning, spelling and listening.</p><div class="quiz"><div id="questionCount">Ready</div><div class="qword" id="quizWord">Daily review</div><div id="quizIPA" class="meaning"></div><button class="primary" id="playQuiz">▶ Play audio</button><div id="quizPrompt" class="hint" style="margin-top:14px">Start your daily practice when you are ready.</div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><button class="soft" id="startPractice">Start daily practice</button><button class="soft hide" id="nextQuestion">Next question →</button></div></section>
 <div class="footer">Norskly · Norwegian Bokmål · Learning interface in English</div></div>
 <script>
@@ -148,7 +148,96 @@ const vocab=[
 ['trøtt','tired','tɾœtː','adjective','Jeg er litt trøtt.','I am a little tired.'],
 ['syk','ill / sick','syːk','adjective','Jeg er ikke syk.','I am not ill.'],
 ['rask','fast / quick','ɾɑsk','adjective','Bussen er rask.','The bus is fast.'],
-['langsom','slow','ˈlɑŋsɔm','adjective','Gå litt langsommere.','Walk a little more slowly.']
+['langsom','slow','ˈlɑŋsɔm','adjective','Gå litt langsommere.','Walk a little more slowly.'],
+
+['arbeid','work','ˈɑrbæɪd','noun (et)','Arbeidet tar mye tid.','The work takes a lot of time.','A1','Work'],
+['arbeidsplass','workplace','ˈɑrbæɪdsplɑs','noun (en)','Arbeidsplassen ligger nær sentrum.','The workplace is near the city centre.','A2','Work'],
+['ansatt','employee','ˈɑnsɑtː','noun (en)','Vi har ti ansatte.','We have ten employees.','A2','Work'],
+['sjef','manager / boss','ʂeːf','noun (en)','Sjefen min er på møte.','My manager is in a meeting.','A1','Work'],
+['lønn','salary','lønː','noun (en)','Jeg får lønn en gang i måneden.','I get paid once a month.','A2','Work'],
+['søke','to apply / search','ˈsøːkə','verb','Jeg vil søke på en ny jobb.','I want to apply for a new job.','A2','Work'],
+['erfaring','experience','ˈæːrfɑrɪŋ','noun (en)','Hun har mye erfaring.','She has a lot of experience.','A2','Work'],
+['utdanning','education','ˈʉːtdɑnɪŋ','noun (en)','Utdanning er viktig.','Education is important.','A2','Education'],
+['studere','to study','stʉˈdeːrə','verb','Jeg studerer norsk hver dag.','I study Norwegian every day.','A1','Education'],
+['eksamen','exam','ɛɡˈsɑːmən','noun (en)','Eksamen er neste uke.','The exam is next week.','A2','Education'],
+['lekse','homework','ˈlɛksə','noun (en)','Jeg gjør leksene etter middag.','I do my homework after dinner.','A1','Education'],
+['forklare','to explain','fɔrˈklɑːrə','verb','Kan du forklare dette ordet?','Can you explain this word?','A2','Communication'],
+['betydning','meaning','bəˈtyːdnɪŋ','noun (en)','Hva er betydningen av uttrykket?','What is the meaning of the expression?','A2','Communication'],
+['mening','opinion','ˈmeːnɪŋ','noun (en)','Etter min mening er det en god idé.','In my opinion, it is a good idea.','A2','Communication'],
+['enig','agreeing','ˈeːnɪ','adjective','Jeg er enig med deg.','I agree with you.','A2','Communication'],
+['uenig','disagreeing','ˈʉːeːnɪ','adjective','Vi er litt uenige.','We disagree a little.','A2','Communication'],
+['fordi','because','fɔrˈdiː','conjunction','Jeg blir hjemme fordi jeg er syk.','I am staying home because I am ill.','A1','Grammar'],
+['derfor','therefore / that is why','ˈdæːrfɔr','adverb','Det regner. Derfor tar jeg bussen.','It is raining. That is why I am taking the bus.','A2','Grammar'],
+['selv om','although / even though','sɛlʋ ɔm','conjunction','Jeg går en tur selv om det regner.','I am going for a walk even though it is raining.','A2','Grammar'],
+['mens','while','mɛns','conjunction','Jeg lager mat mens hun leser.','I cook while she reads.','A2','Grammar'],
+['allerede','already','ˈɑlərɛdə','adverb','Jeg har allerede spist.','I have already eaten.','A2','Time'],
+['fortsatt','still','ˈfɔʈsɑtː','adverb','Jeg lærer fortsatt norsk.','I am still learning Norwegian.','A2','Time'],
+['plutselig','suddenly','ˈplʉtsəlɪ','adverb','Plutselig begynte det å snø.','Suddenly it started to snow.','A2','Time'],
+['vanligvis','usually','ˈʋɑːnlɪʋiːs','adverb','Jeg står vanligvis opp klokka sju.','I usually get up at seven.','A2','Time'],
+['sjelden','rarely','ˈʂeːldən','adverb','Vi spiser sjelden ute.','We rarely eat out.','A2','Time'],
+['mulighet','opportunity / possibility','mʉːlɪˈheːt','noun (en)','Jeg har ikke mulighet i dag.','I am not available today.','A2','Everyday'],
+['forskjell','difference','ˈfɔrʂɛlː','noun (en)','Hva er forskjellen?','What is the difference?','A2','Everyday'],
+['grunn','reason / ground','ɡrʉnː','noun (en)','Det er en god grunn.','There is a good reason.','A2','Everyday'],
+['problem','problem','prɔˈbleːm','noun (et)','Vi må løse dette problemet.','We have to solve this problem.','A1','Everyday'],
+['løsning','solution','ˈløːsnɪŋ','noun (en)','Vi fant en god løsning.','We found a good solution.','A2','Everyday'],
+['beskjed','message / notice','bəˈʂeːd','noun (en)','Jeg fikk en beskjed fra sjefen.','I got a message from my manager.','A2','Communication'],
+['avtale','appointment / agreement','ˈɑːʋtɑːlə','noun (en)','Jeg har en avtale klokka tre.','I have an appointment at three.','A1','Everyday'],
+['avlyse','to cancel','ˈɑːʋlyːsə','verb','Vi må avlyse møtet.','We have to cancel the meeting.','A2','Work'],
+['bestemme','to decide','bəˈstɛmːə','verb','Vi må bestemme oss snart.','We have to make a decision soon.','A2','Communication'],
+['foreslå','to suggest','ˈfɔːrəslɔː','verb','Kan jeg foreslå noe?','Can I suggest something?','A2','Communication'],
+['delta','to participate','ˈdɛltɑ','verb','Jeg vil gjerne delta på kurset.','I would like to take part in the course.','A2','Education'],
+['utvikle','to develop','ˈʉːtʋɪklə','verb','Jeg ønsker å utvikle ferdighetene mine.','I want to develop my skills.','A2','Work'],
+['forbedre','to improve','fɔrˈbeːdrə','verb','Jeg prøver å forbedre uttalen min.','I am trying to improve my pronunciation.','A2','Learning'],
+['øve','to practise','ˈøːʋə','verb','Du må øve litt hver dag.','You have to practise a little every day.','A1','Learning'],
+['huske','to remember','ˈhʉskə','verb','Jeg prøver å huske nye ord.','I am trying to remember new words.','A1','Learning'],
+['glemme','to forget','ˈɡlɛmːə','verb','Ikke glem nøklene dine.','Do not forget your keys.','A1','Everyday'],
+['bestille','to order / book','bəˈstɪlə','verb','Jeg vil bestille et bord.','I want to book a table.','A1','Travel'],
+['avbestille','to cancel a booking','ˈɑːʋbəstɪlə','verb','Kan jeg avbestille rommet?','Can I cancel the room?','A2','Travel'],
+['forsinket','delayed','fɔrˈʂɪŋkət','adjective','Toget er forsinket.','The train is delayed.','A2','Travel'],
+['avgang','departure','ˈɑːʋɡɑŋ','noun (en)','Når er neste avgang?','When is the next departure?','A2','Travel'],
+['ankomme','to arrive','ˈɑŋkɔmə','verb','Vi ankommer klokka åtte.','We arrive at eight.','A2','Travel'],
+['reisevei','commute / journey','ˈræɪsəʋæɪ','noun (en)','Jeg har kort reisevei til jobb.','I have a short commute to work.','A2','Travel'],
+['retning','direction','ˈreːtnɪŋ','noun (en)','Hvilken retning skal vi gå?','Which direction should we go?','A2','Travel'],
+['billett','ticket','bɪˈlɛtː','noun (en)','Jeg kjøper billett på nettet.','I buy the ticket online.','A1','Travel'],
+['holdeplass','stop (bus/tram)','ˈhɔldəplɑs','noun (en)','Bussen stopper ved neste holdeplass.','The bus stops at the next stop.','A2','Travel'],
+['trafikk','traffic','ˈtrɑfɪkː','noun (en)','Det er mye trafikk i dag.','There is a lot of traffic today.','A2','Travel'],
+['værmelding','weather forecast','ˈʋæːrmɛldɪŋ','noun (en)','Jeg sjekker værmeldingen.','I check the weather forecast.','A2','Weather'],
+['regn','rain','ræɪn','noun (et)','Det kommer mye regn i kveld.','There will be a lot of rain this evening.','A1','Weather'],
+['snø','snow','snøː','noun (en)','Det ligger snø på bakken.','There is snow on the ground.','A1','Weather'],
+['vind','wind','ʋɪnː','noun (en)','Det blåser mye i dag.','It is very windy today.','A1','Weather'],
+['overskyet','cloudy','ˈoːʋərʂyːət','adjective','Det blir overskyet i morgen.','It will be cloudy tomorrow.','A2','Weather'],
+['temperatur','temperature','tɛmpərɑˈtʉːr','noun (en)','Temperaturen er fem grader.','The temperature is five degrees.','A2','Weather'],
+['helse','health','ˈhɛlsə','noun (en)','Helse er viktig for alle.','Health is important for everyone.','A1','Health'],
+['behandling','treatment','bəˈhɑndlɪŋ','noun (en)','Hun får behandling på sykehuset.','She is receiving treatment at the hospital.','A2','Health'],
+['legekontor','doctor’s office','ˈleːɡəkɔntʊr','noun (et)','Jeg ringer legekontoret i morgen.','I will call the doctor’s office tomorrow.','A2','Health'],
+['symptom','symptom','sʏmpˈtoːm','noun (et)','Hvilke symptomer har du?','What symptoms do you have?','A2','Health'],
+['årsak','cause','ˈoːʂɑːk','noun (en)','Vi vet ikke årsaken ennå.','We do not know the cause yet.','A2','Health'],
+['smerte','pain','ˈsmæʈə','noun (en)','Jeg har smerter i ryggen.','I have pain in my back.','A2','Health'],
+['forsiktig','careful','fɔrˈʂɪktɪ','adjective','Vær forsiktig på isen.','Be careful on the ice.','A1','Safety'],
+['trygg','safe / secure','tɾʏɡː','adjective','Jeg føler meg trygg her.','I feel safe here.','A2','Feelings'],
+['redd','afraid','rɛdː','adjective','Barnet er redd for mørket.','The child is afraid of the dark.','A1','Feelings'],
+['bekymret','worried','bəˈçʏmrət','adjective','Jeg er litt bekymret for henne.','I am a little worried about her.','A2','Feelings'],
+['fornøyd','satisfied','fɔrˈnøːyd','adjective','Jeg er fornøyd med resultatet.','I am satisfied with the result.','A2','Feelings'],
+['skuffet','disappointed','ˈʂʉfːət','adjective','Han ble skuffet over svaret.','He was disappointed with the answer.','A2','Feelings'],
+['spent','excited / nervous','spɛnt','adjective','Jeg er spent på den nye jobben.','I am excited about the new job.','A2','Feelings'],
+['rolig','calm / quiet','ˈɾuːlɪ','adjective','Det er rolig her om kvelden.','It is quiet here in the evening.','A1','Feelings'],
+['travel','busy','ˈtɾɑːʋəl','adjective','Denne uken er veldig travel.','This week is very busy.','A2','Work'],
+['ledig','available / free','ˈleːdɪ','adjective','Er du ledig på fredag?','Are you free on Friday?','A1','Everyday'],
+['opptatt','busy / occupied','ˈɔpːtɑtː','adjective','Jeg er opptatt akkurat nå.','I am busy right now.','A1','Everyday'],
+['nødvendig','necessary','ˈnøːdʋɛndɪ','adjective','Det er nødvendig å øve.','It is necessary to practise.','A2','Everyday'],
+['mulig','possible','ˈmʉːlɪ','adjective','Er det mulig å betale med kort?','Is it possible to pay by card?','A1','Everyday'],
+['umulig','impossible','ʉˈmʉːlɪ','adjective','Det er nesten umulig.','It is almost impossible.','A2','Everyday'],
+['forskjellig','different','fɔrˈʂɛlɪ','adjective','Vi har forskjellige interesser.','We have different interests.','A2','Description'],
+['lik','similar / alike','liːk','adjective','De to bildene er ganske like.','The two pictures are quite similar.','A2','Description'],
+['egentlig','actually / really','əˈɡɛntlɪ','adverb','Hva mener du egentlig?','What do you actually mean?','A2','Communication'],
+['dessverre','unfortunately','dɛsˈʋɛrə','adverb','Jeg kan dessverre ikke komme.','Unfortunately, I cannot come.','A2','Communication'],
+['heldigvis','fortunately','ˈhɛldɪʋiːs','adverb','Heldigvis gikk alt bra.','Fortunately, everything went well.','A2','Communication'],
+['for eksempel','for example','fɔr ɛkˈsɛmpəl','phrase','Jeg liker frukt, for eksempel epler.','I like fruit, for example apples.','A1','Communication'],
+['i stedet for','instead of','i ˈsteːdə fɔr','phrase','Jeg går i stedet for å ta bussen.','I walk instead of taking the bus.','A2','Communication'],
+['på grunn av','because of','poː ɡrʉn ɑːʋ','phrase','Turen ble avlyst på grunn av regnet.','The trip was cancelled because of the rain.','A2','Communication'],
+['ta vare på','to take care of','tɑː ˈʋɑːrə poː','phrase','Vi må ta vare på naturen.','We must take care of nature.','A2','Everyday'],
+['ha lyst til','to feel like / want to','hɑː lʏst tɪl','phrase','Jeg har lyst til å lære mer.','I feel like learning more.','A2','Everyday'],
+['glede seg til','to look forward to','ˈɡleːdə sæɪ tɪl','phrase','Jeg gleder meg til ferien.','I am looking forward to the holiday.','A2','Feelings']
 ];
 const lessons=[
 {id:'vowels',title:'1. The Norwegian vowels',body:'Norwegian has nine vowel letters: A, E, I, O, U, Y, Æ, Ø and Å. Y and Ø are front vowels made with rounded lips; they are not English vowel sounds.',examples:['Y — sykkel','Ø — brød','U — hus'],audio:['sykkel','brød','hus'],tip:'Try saying “ee” with rounded lips for Y. For Ø, use a more open front vowel with rounded lips.'},
@@ -165,7 +254,7 @@ const freshState=()=>({date:todayKey(),todayCorrect:0,lessonsDone:[],totalCorrec
 let state=freshState();
 try{const saved=JSON.parse(localStorage.getItem('norskly-progress-v4')||localStorage.getItem('norskly-progress-v3')||'null');if(saved&&typeof saved==='object'){state={...freshState(),...saved,review:saved.review||{},wordStats:saved.wordStats||{}};if(state.date!==todayKey()){state.cursor=(state.cursor||0)+dayDiff(state.date,todayKey())*(Number(state.dailyCount)||20);state.date=todayKey();state.todayCorrect=0;state.dayWords=[];}}}catch(e){}
 function save(){try{localStorage.setItem('norskly-progress-v4',JSON.stringify(state))}catch(e){console.warn('Progress could not be saved on this device.',e)}}
-const allWords=vocab.map(r=>({id:r[0],no:r[0],en:r[1],ipa:r[2],type:r[3],example:r[4],translation:r[5]})),byId=Object.fromEntries(allWords.map(w=>[w.id,w]));
+const allWords=vocab.map((r,i)=>({id:r[0],no:r[0],en:r[1],ipa:r[2],type:r[3],example:r[4],translation:r[5],level:r[6]||(i<25?'A0':'A1'),topic:r[7]||'Everyday'})),byId=Object.fromEntries(allWords.map(w=>[w.id,w]));
 function getDailyWords(){if(!Array.isArray(state.dayWords)||!state.dayWords.length){const n=Math.max(5,Math.min(20,Number(state.dailyCount)||20));state.dayWords=Array.from({length:n},(_,i)=>allWords[(state.cursor+i)%allWords.length].id);save()}return state.dayWords.map(id=>byId[id]).filter(Boolean)}
 function dueWords(){const now=todayKey();return allWords.filter(w=>state.review[w.id]&&state.review[w.id].due<=now&&!state.dayWords.includes(w.id))}
 function progress(){const n=state.todayCorrect;$('progressText').textContent=n+' correct answers today';$('progressBar').style.width=(Math.min(20,n)/20*100)+'%';$('dailySummary').textContent=getDailyWords().length+' new words · '+dueWords().length+' words due for review.'}
@@ -179,7 +268,7 @@ function renderWordDetail(w){$('alphabetWordDetail').classList.remove('hide');$(
 function showLetter(){const a=alphabet[selected];$('letterBig').textContent=a[0];$('letterName').textContent=a[1];$('letterInfo').textContent='Norwegian letter name · sound guide: '+a[2];$('playLetter').onclick=()=>speak(a[1]);$('exampleLetter').onclick=()=>{const dayIndex=Math.floor(new Date(todayKey()+'T12:00:00').getTime()/86400000);const candidates=allWords.filter(w=>w.no.toLowerCase().startsWith(a[0].toLowerCase()));const w=candidates[(dayIndex+selected)%Math.max(1,candidates.length)]||allWords[(dayIndex+selected)%allWords.length];renderWordDetail(w);speak(w.no)}}
 alphabet.forEach((a,i)=>{const b=document.createElement('button');b.className='letter'+(i>25?' special':'')+(i===0?' chosen':'');b.textContent=a[0];b.onclick=()=>{selected=i;document.querySelectorAll('.letter').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');$('alphabetWordDetail').classList.add('hide');showLetter()};$('letters').appendChild(b)});
 function renderLessons(){$('lessonList').innerHTML='';lessons.forEach(l=>{const d=document.createElement('article');d.className='lesson';const title=document.createElement('h3');title.textContent=l.title;d.appendChild(title);const p=document.createElement('p');p.textContent=l.body;d.appendChild(p);const ex=document.createElement('div');ex.className='examples';ex.textContent=l.examples.join('   ·   ');d.appendChild(ex);const audio=document.createElement('div');audio.className='row';l.audio.forEach(word=>{const b=document.createElement('button');b.className='soft';b.textContent='▶ '+word;b.onclick=()=>speak(word);audio.appendChild(b)});d.appendChild(audio);const tip=document.createElement('p');tip.textContent='Try this: '+l.tip;d.appendChild(tip);const mark=document.createElement('button');mark.className=state.lessonsDone.includes(l.id)?'soft':'primary';mark.textContent=state.lessonsDone.includes(l.id)?'✓ Completed — mark again':'Mark lesson complete';mark.onclick=()=>{state.lessonsDone=state.lessonsDone.includes(l.id)?state.lessonsDone.filter(x=>x!==l.id):[...state.lessonsDone,l.id];save();renderLessons()};d.appendChild(mark);$('lessonList').appendChild(d)});$('soundChallengeText').textContent='Today’s sound warm-up: listen to these words, notice their vowels and consonants, then practise saying them aloud.';$('soundChallengeWords').innerHTML='';getDailyWords().slice(0,5).forEach(w=>{const b=document.createElement('button');b.className='soft';b.textContent='▶ '+w.no;b.title='/'+w.ipa+'/';b.onclick=()=>speak(w.no);$('soundChallengeWords').appendChild(b)});$('lessonProgress').textContent=state.lessonsDone.length+' of '+lessons.length+' core sound lessons completed. Daily examples refresh with your vocabulary.'}
-function renderWords(){const today=getDailyWords();$('vocabSummary').textContent='Today: '+today.length+' new words · '+allWords.length+' words in the beginner vocabulary bank.';$('wordList').innerHTML='';today.forEach(w=>{const d=document.createElement('div');d.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.no+' — '+w.en;const ipa=document.createElement('div');ipa.className='ipa';ipa.textContent='/'+w.ipa+'/ · '+w.type;const small=document.createElement('small');small.textContent=w.example+'  '+w.translation;info.append(strong,ipa,small);const b=document.createElement('button');b.className='play';b.textContent='▶';b.setAttribute('aria-label','Play '+w.no);b.onclick=()=>speak(w.no);d.append(info,b);$('wordList').appendChild(d)});$('reviewList').innerHTML='';const due=dueWords();if(!due.length){$('reviewList').textContent='No older words are due today. Great work!'}else due.forEach(w=>{const d=document.createElement('div');d.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.no+' — '+w.en;const small=document.createElement('small');small.textContent='/'+w.ipa+'/ · '+w.example;info.append(strong,small);const b=document.createElement('button');b.className='play';b.textContent='▶';b.onclick=()=>speak(w.no);d.append(info,b);$('reviewList').appendChild(d)})}
+function renderWords(){const today=getDailyWords();$('vocabSummary').textContent='Today: '+today.length+' new words · '+allWords.length+' words in the A0–A2 vocabulary bank ('+allWords.filter(w=>w.level==='A0').length+' A0 · '+allWords.filter(w=>w.level==='A1').length+' A1 · '+allWords.filter(w=>w.level==='A2').length+' A2).';$('wordList').innerHTML='';today.forEach(w=>{const d=document.createElement('div');d.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.no+' — '+w.en;const ipa=document.createElement('div');ipa.className='ipa';ipa.textContent='/'+w.ipa+'/ · '+w.type+' · '+w.level;const small=document.createElement('small');small.textContent=w.topic+' · '+w.example+'  '+w.translation;info.append(strong,ipa,small);const b=document.createElement('button');b.className='play';b.textContent='▶';b.setAttribute('aria-label','Play '+w.no);b.onclick=()=>speak(w.no);d.append(info,b);$('wordList').appendChild(d)});$('reviewList').innerHTML='';const due=dueWords();if(!due.length){$('reviewList').textContent='No older words are due today. Great work!'}else due.forEach(w=>{const d=document.createElement('div');d.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=w.no+' — '+w.en;const small=document.createElement('small');small.textContent='/'+w.ipa+'/ · '+w.example;info.append(strong,small);const b=document.createElement('button');b.className='play';b.textContent='▶';b.onclick=()=>speak(w.no);d.append(info,b);$('reviewList').appendChild(d)})}
 function setCount(n){state.dailyCount=n;state.dayWords=Array.from({length:n},(_,i)=>allWords[(state.cursor+i)%allWords.length].id);save();renderWords();renderLessons();progress()}
 $('dailyCount').value=String(state.dailyCount||20);$('dailyCount').onchange=e=>setCount(Number(e.target.value));
 function makeQueue(){const list=[...getDailyWords(),...dueWords()];const seen=new Set();return list.filter(w=>!seen.has(w.id)&&seen.add(w.id)).map((w,i)=>({...w,mode:i%3===0?'meaning':i%3===1?'spelling':'listening'}))}
